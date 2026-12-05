@@ -4,4 +4,4 @@ COPY src ./src
 ENV PYTHONPATH=/app/src PYTHONDONTWRITEBYTECODE=1
 RUN useradd --create-home runner && mkdir out && chown runner out
 USER runner
-CMD ["python", "-m", "pms"]
+CMD ["python", "-m", "pms.webapp"]
