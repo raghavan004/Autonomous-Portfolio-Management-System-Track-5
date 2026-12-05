@@ -8,7 +8,7 @@
 > **LLMs reason. Code enforces.** Every order, whether from a rule agent or a user, passes the
 > same deterministic compliance gate. LLM views can only rank or block; they never place trades.
 
-![Admin console](docs/admin.png)
+![Admin console](yubi-challenge-/docs/admin.png)
 
 ## 🚀 Run it (one command)
 
@@ -60,8 +60,8 @@ Log out between the two, or use a private window for the second.
 
 | | |
 |---|---|
-| ![Live](docs/live.png) | ![Performance](docs/performance.png) |
-| ![Trade desk](docs/tradedesk.png) | ![Decisions](docs/decisions.png) |
+| ![Live](yubi-challenge-/docs/live.png) | ![Performance](yubi-challenge-/docs/performance.png) |
+| ![Trade desk](yubi-challenge-/docs/tradedesk.png) | ![Decisions](yubi-challenge-/docs/decisions.png) |
 
 ## 🧩 Multi-agent architecture
 
