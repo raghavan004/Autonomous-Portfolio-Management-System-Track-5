@@ -4,16 +4,16 @@ export PYTHONPATH := src
 .PHONY: run test bench docker-run dashboard
 
 run:
-	$(PYTHON) -m pms
+	python -m pms.webapp
 
 test:
-	$(PYTHON) -m pytest -q
+	python -m pytest -q
 
 bench:
-	$(PYTHON) bench.py
+	python bench.py
 
 docker-run:
 	docker build -t pms . && docker run --rm pms
 
 dashboard:
-	$(PYTHON) -m pms.webapp
+	python -m pms.webapp
