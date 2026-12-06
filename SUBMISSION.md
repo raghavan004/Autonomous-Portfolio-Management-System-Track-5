@@ -3,7 +3,7 @@
 - Candidate Name: Raghavan R
 - Institution & Roll Identifier: VIT Chennai - 23BCE1110
 - GitHub Repository Link: https://github.com/raghavan004/Autonomous-Portfolio-Management-System-Track-5/
-- Target Commit Hash: 
+- Target Commit Hash: a70de5d8c8c9b374346822a43acb3a60a0c50bda
 
 ## 1. Problem Definition
 Manage 50 mandates over two simulated years with zero non-compliant or unsuitable trades, repairing market-driven breaches. **Portfolio Desk** is a compliance-first, multi-agent prototype on simulated data, offline-capable, with optional Gemini agents.
