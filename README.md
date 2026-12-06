@@ -10,22 +10,49 @@
 
 ![Admin console](yubi-challenge-/docs/admin.png)
 
-## 🚀 Run it (one command)
+## 🚀 Get started
+
+**1. Get the code and enter the project folder** (the folder that contains `src`, `Makefile` and `Dockerfile`):
+
+    git clone <THIS_REPO_URL>
+    cd <repo-name>/yubi-challenge-
+
+Needs **Python 3.12+** (and `make` on Mac/Linux; Docker is optional).
+
+**2. Run it (one command)**
 
     make run                  # two-year run + independent audit + HTML report
     make docker-run           # same, in a container
 
-| Goal | Mac / Linux | Windows PowerShell (first: `$env:PYTHONPATH="src"`) |
+**3. Open the dashboard**
+
+| Goal | Mac / Linux | Windows PowerShell |
 |---|---|---|
-| Full dashboard | `make dashboard` | `python -m pms.webapp` |
+| Dashboard | `make dashboard` | `$env:PYTHONPATH="src"` then `python -m pms.webapp` |
 | Core run | `make run` | `python -m pms` |
-| Gemini agents | `export GEMINI_API_KEY=...` then dashboard | `$env:GEMINI_API_KEY="..."` then dashboard |
-| Test Gemini key | `PYTHONPATH=src python3 -m pms.llm` | `python -m pms.llm` |
 
 Open **http://localhost:8000**. Users: `admin`, `C000`–`C049`; passwords are generated into
-`out/credentials.txt`. Docker dashboard:
+`out/credentials.txt`.
+
+**4. Turn on the Gemini agents (use your own key)**
+
+The app works fully without a key (rule agents only). To add the Gemini analyst, risk critic and
+assistant, create your own key and set it **in your
+terminal only**, before starting the dashboard. Never put it in a file or commit it.
+
+| | Mac / Linux | Windows PowerShell |
+|---|---|---|
+| Set key | `export GEMINI_API_KEY="your-key"` | `$env:GEMINI_API_KEY="your-key"` |
+| Test it | `PYTHONPATH=src python3 -m pms.llm` | `$env:PYTHONPATH="src"` then `python -m pms.llm` |
+| Start | `make dashboard` | `python -m pms.webapp` |
+
+A working key prints `OK: <model> replied ...`. The dashboard then shows **Gemini agents: ON**.
+Tip: start without `--llm` for a fast launch; the live committee and the Ask Gemini tab use the key
+on demand. `--llm` also adds Gemini views to the two-year run, which takes longer to start.
+
+Docker dashboard:
 `docker run --rm --name desk -p 8000:8000 -e GEMINI_API_KEY pms python -m pms.webapp --host 0.0.0.0`
-(after `make docker-run` has built it; read passwords with `docker exec desk cat out/credentials.txt`).
+(after `make docker-run` has built it; passwords: `docker exec desk cat out/credentials.txt`).
 
 ## 👥 Try both accounts
 
